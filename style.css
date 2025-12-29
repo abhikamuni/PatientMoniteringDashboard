@@ -1,0 +1,155 @@
+:root {
+    --bg-black: #050708;
+    --grid-line: #121a1d;
+    --neon-green: #00ff88;
+    --neon-blue: #00ccff;
+    --neon-red: #ff4444;
+    --neon-orange: #fb923c;
+    --text-dim: #708080;
+    --border-line: #1a2e2e;
+    --card-bg: #020d0d;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #0a0e10;
+    border-right: 1px solid var(--border-line);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+.logo span { color: var(--neon-green); }
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--border-line);
+    color: var(--text-dim);
+    padding: 15px;
+    text-align: left;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-btn.active, .nav-btn:hover {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    background: rgba(0, 255, 136, 0.05);
+}
+
+/* Main Container */
+.container {
+    flex-grow: 1;
+    padding: 40px;
+    /* Medical Grid Background */
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow-y: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-line);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.header-title { font-weight: bold; letter-spacing: 2px; }
+.status-indicator { font-size: 0.8rem; }
+.status-indicator span { color: var(--neon-green); }
+
+/* Modules & Animation */
+.module-section { display: none; }
+.module-section.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Profile Grids */
+.profile-grid { display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; }
+.photo-card { 
+    border: 2px solid var(--neon-green); 
+    height: 280px; 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    background: rgba(0, 255, 136, 0.02); 
+    overflow: hidden;
+}
+.photo-overlay { 
+    position: absolute; 
+    width: 100%; 
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(5px); 
+    text-align: center; 
+    padding: 10px 0; 
+    font-weight: bold; 
+    z-index: 2;
+}
+.patient-id-tag { text-align: center; margin-top: 10px; font-family: monospace; color: var(--text-dim); }
+.history-icon { font-size: 80px; opacity: 0.2; }
+.placeholder-img { width: 100%; height: 100%; background: #000; opacity: 0.3; }
+
+/* Forms */
+.form-group { display: flex; margin-bottom: 12px; align-items: center; }
+.form-group label { flex: 1; color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; }
+.form-group input { flex: 2; background: transparent; border: 1px solid var(--neon-green); padding: 8px 12px; color: var(--neon-green); outline: none; }
+.highlight-field input { border-color: var(--neon-blue); color: var(--neon-blue); }
+
+/* Vitals Grid */
+.vitals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.vital-card { background: var(--card-bg); border: 1px solid var(--border-line); padding: 15px; border-radius: 6px; }
+.vital-card .label { font-size: 0.7rem; color: #777; margin-bottom: 5px; }
+.vital-card .val { font-size: 2.2rem; font-weight: bold; margin-bottom: 10px; }
+.vital-card small { font-size: 0.9rem; color: var(--text-dim); }
+
+.wave-area { 
+    height: 100px; 
+    width: 100%; 
+    border-top: 1px solid #0a1a1a; 
+    background: rgba(0, 255, 255, 0.02); 
+}
+canvas { width: 100%; height: 100%; display: block; }
+
+/* Utility Classes */
+.tag-normal { float: right; border: 1px solid var(--neon-green); color: var(--neon-green); font-size: 0.6rem; padding: 1px 4px; }
+.text-green { color: var(--neon-green); }
+.text-blue { color: var(--neon-blue); }
+.text-red { color: var(--neon-red); }
+.text-orange { color: var(--neon-orange); }
+.text-alert { color: var(--neon-red); }
+
+/* Footer & Buttons */
+footer { margin-top: 40px; display: flex; justify-content: flex-end; gap: 10px; }
+.btn { padding: 10px 25px; border: 1px solid var(--neon-green); background: transparent; color: var(--neon-green); cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn:hover { background: rgba(0, 255, 136, 0.1); }
+.btn-blue { border-color: var(--neon-blue); color: var(--neon-blue); }
+.btn-blue:hover { background: rgba(0, 204, 255, 0.1); }
+.btn-red { border-color: var(--neon-red); color: var(--neon-red); }
+.btn-red:hover { background: rgba(255, 68, 68, 0.1); }

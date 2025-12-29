@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalTrack - Integrated Medical Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">VITAL<span>TRACK</span></div>
+        <button class="nav-btn active" onclick="showModule('details', this)">PATIENT DETAILS</button>
+        <button class="nav-btn" onclick="showModule('vitals', this)">LIVE VITALS</button>
+        <button class="nav-btn" onclick="showModule('history', this)">PATIENT HISTORY</button>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div id="module-title" class="header-title">PATIENT DETAILS</div>
+            <div class="status-indicator">STATUS: <span>ONLINE</span></div>
+        </header>
+
+        <section id="details" class="module-section active">
+            <main class="profile-grid">
+                <div class="photo-section">
+                    <div class="photo-card">
+                        <div class="photo-overlay">PHOTO UNAVAILABLE</div>
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="patient-id-tag">PID: #8821-XP</div>
+                </div>
+                <div class="details-section">
+                    <div class="form-group"><label>Patient Name:</label><input type="text" value="Jane Doe"></div>
+                    <div class="form-group"><label>DOB (DD/MM/YYYY):</label><input type="text" value="12/05/1990"></div>
+                    <div class="form-group"><label>Mobile Number:</label><input type="tel" value="+1 555-0123"></div>
+                    <div class="form-group"><label>Home Address:</label><input type="text" value="123 Oak St, Anytown"></div>
+                    <div class="form-group highlight-field"><label>Admitted Date:</label><input type="text" value="20/12/2025"></div>
+                    <div class="form-group"><label>Emergency Contact:</label><input type="text" value="John Doe (Husband)"></div>
+                    <div class="form-group"><label>Known Allergies:</label><input type="text" value="Penicillin, Nuts"></div>
+                    <div class="form-group"><label>Blood Type:</label><input type="text" value="O+"></div>
+                </div>
+            </main>
+            <footer>
+                <button class="btn">EDIT</button>
+                <button class="btn btn-blue">SAVE</button>
+            </footer>
+        </section>
+
+        <section id="vitals" class="module-section">
+            <div class="vitals-grid">
+                <div class="vital-card">
+                    <div class="label">BLOOD PRESSURE <span class="tag-normal">NORMAL</span></div>
+                    <div class="val text-green">117/89 <small>mmHg</small></div>
+                    <div class="wave-area"><canvas id="bpCanvas"></canvas></div>
+                </div>
+                <div class="vital-card">
+                    <div class="label">HEART RATE <span class="tag-normal">NORMAL</span></div>
+                    <div class="val text-red">92 <small>BPM</small></div>
+                    <div class="wave-area"><canvas id="hrCanvas"></canvas></div>
+                </div>
+                <div class="vital-card">
+                    <div class="label">BODY TEMPERATURE <span class="tag-normal">NORMAL</span></div>
+                    <div class="val text-orange">98.3 <small>°F</small></div>
+                    <div class="wave-area"><canvas id="tempCanvas"></canvas></div>
+                </div>
+                <div class="vital-card">
+                    <div class="label">OXYGEN SATURATION <span class="tag-normal">NORMAL</span></div>
+                    <div class="val text-blue">97 <small>%</small></div>
+                    <div class="wave-area"><canvas id="spo2Canvas"></canvas></div>
+                </div>
+            </div>
+            <footer>
+                <button class="btn btn-blue">DOWNLOAD LOGS</button>
+            </footer>
+        </section>
+
+        <section id="history" class="module-section">
+            <main class="profile-grid">
+                <div class="photo-section">
+                    <div class="photo-card">
+                        <div class="history-icon">📊</div>
+                        <div class="photo-overlay">CLINICAL DATA</div>
+                    </div>
+                    <div class="patient-id-tag">ARCHIVE REF: #MED-992-XP</div>
+                    <div class="patient-id-tag text-alert">HIGH RISK: DIABETIC</div>
+                </div>
+                <div class="details-section">
+                    <div class="form-group"><label>Long-term Medication:</label><input type="text" value="Metformin (Glucophage), Lisinopril (Zestril)"></div>
+                    <div class="form-group"><label>Dosage & Frequency:</label><input type="text" value="500mg BID (Twice Daily), 10mg QD (Daily)"></div>
+                    <div class="form-group"><label>Past Surgeries:</label><input type="text" value="Laparoscopic Appendectomy (2015), Cholecystectomy (2019)"></div>
+                    <div class="form-group"><label>Surgical Complications:</label><input type="text" value="None reported; slight reaction to general anesthesia"></div>
+                    <div class="form-group"><label>Chronic Diagnosis:</label><input type="text" value="Type 2 Diabetes, Stage 1 Hypertension, Sleep Apnea"></div>
+                    <div class="form-group highlight-field"><label>Family Genetic History:</label><input type="text" value="Maternal: Breast Cancer; Paternal: Early Onset CAD"></div>
+                    <div class="form-group"><label>Social/Lifestyle:</label><input type="text" value="Sedentary, Non-Smoker, Low Sodium Diet"></div>
+                    <div class="form-group"><label>Primary Care Physician:</label><input type="text" value="Dr. Aris Varma - City General Hospital"></div>
+                </div>
+            </main>
+            <footer>
+                <button class="btn">EXPORT PDF</button>
+                <button class="btn btn-blue">UPDATE RECORDS</button>
+                <button class="btn btn-red">EXIT</button>
+            </footer>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
